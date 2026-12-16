@@ -102,13 +102,15 @@ def test_icons_empty_without_folders(alice):
 
 
 def test_vendored_icon_set_matches_pinned_lucide():
-    assert lucide.LUCIDE_VERSION == "1.64.0"
+    assert lucide.LUCIDE_VERSION == "1.89.0"
     assert len(lucide.ICON_NAMES) > 1500
     assert {"folder", "pi", "dna", "triangle", "sigma"} <= lucide.ICON_NAMES
     assert lucide.ICON_MARKUP["archive-restore"] == lucide.ICON_MARKUP["archive-arrow-up"]
     assert lucide.ICON_MARKUP["circle-parking"] == lucide.ICON_MARKUP["circle-letter-p"]
     assert lucide.ICON_MARKUP["square-m"] == lucide.ICON_MARKUP["square-letter-m"]
-    assert {"bold", "heading"} <= lucide.ICON_NAMES
+    assert lucide.ICON_MARKUP["triangle-alert"] == lucide.ICON_MARKUP["triangle-exclamation-point"]
+    assert lucide.ICON_MARKUP["square-split-horizontal"] == lucide.ICON_MARKUP["square-axis-horizontal"]
+    assert {"bold", "heading", "copyright"} <= lucide.ICON_NAMES
 
 
 def test_lucide_rename_aliases_still_render(alice):
